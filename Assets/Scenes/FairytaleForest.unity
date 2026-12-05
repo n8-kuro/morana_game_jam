@@ -360,7 +360,7 @@ GameObject:
   m_Component:
   - component: {fileID: 287125105}
   m_Layer: 0
-  m_Name: "\u0411\u0410\u0420\u042C\u0415\u0420"
+  m_Name: invisible_wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -397,7 +397,7 @@ GameObject:
   - component: {fileID: 766138052}
   - component: {fileID: 766138051}
   m_Layer: 0
-  m_Name: Plane (1)
+  m_Name: wall_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -742,7 +742,7 @@ GameObject:
   - component: {fileID: 1493356672}
   - component: {fileID: 1493356671}
   m_Layer: 0
-  m_Name: Plane (2)
+  m_Name: wall_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -952,7 +952,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1806885332}
   - component: {fileID: 1806885331}
-  - component: {fileID: 1806885330}
+  - component: {fileID: 1806885333}
   m_Layer: 0
   m_Name: player
   m_TagString: Untagged
@@ -960,31 +960,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1806885330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1806885329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e97331c9c5034a1419f151de3006cb0e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonController
-  walkSpeed: 5
-  sprintSpeed: 8
-  jumpHeight: 1.2
-  gravity: -19.62
-  cameraTransform: {fileID: 7539112}
-  mouseSensitivity: 2
-  maxLookAngle: 85
-  lockCursor: 1
-  enableHeadBob: 1
-  bobFrequency: 5
-  bobAmplitude: 3.02
-  bobSideAmplitude: 3.27
-  bobSmooth: 10
 --- !u!143 &1806885331
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1027,6 +1002,31 @@ Transform:
   - {fileID: 917050533}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1806885333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806885329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d94359d661de949ac44b98aa1fca26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  walkSpeed: 5
+  sprintSpeed: 8
+  gravity: -9.81
+  jumpHeight: 1.5
+  cameraTransform: {fileID: 7539112}
+  mouseSensitivity: 2
+  maxLookAngle: 85
+  lockCursor: 1
+  enableHeadBob: 1
+  bobFrequency: 10
+  bobAmplitude: 0.6
+  bobSideAmplitude: 0.04
+  bobSmooth: 10
 --- !u!1 &2012519180
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,7 +1039,7 @@ GameObject:
   - component: {fileID: 2012519182}
   - component: {fileID: 2012519181}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: wall_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1143,7 +1143,7 @@ GameObject:
   - component: {fileID: 2120917426}
   - component: {fileID: 2120917425}
   m_Layer: 0
-  m_Name: Plane (3)
+  m_Name: wall_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
