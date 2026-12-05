@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class Portal : MonoBehaviour
 {
     public string sceneName;
-    public KeyCode interactKey = KeyCode.E;
+    public KeyCode interactKey = KeyCode.F;
 
     public bool isPlayerNear = false;
 
