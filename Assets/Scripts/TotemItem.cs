@@ -3,6 +3,7 @@ using UnityEngine;
 public class TotemItem : MonoBehaviour
 {
     public TotemGameManager gameManager;
+    public HackMinigame hackMinigame;
     public float rotateSpeed = 60f;
 
     private bool isCollected = false;
@@ -15,11 +16,22 @@ public class TotemItem : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (isCollected || !other.CompareTag("Player")) return;
-        isCollected = true;
-        if(gameManager != null)
+
+        if (hackMinigame != null)
         {
-            gameManager.CollectTotem();
+            hackMinigame.StartHack(this);
         }
+        else
+        {
+            CompletePurification();
+        }
+    }
+
+    public void CompletePurification()
+    {
+        if (isCollected) return;
+        isCollected = true;
+        if (gameManager != null) gameManager.CollectTotem();
         Destroy(gameObject);
     }
 }

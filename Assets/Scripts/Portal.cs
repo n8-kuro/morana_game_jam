@@ -4,13 +4,19 @@ using UnityEngine.SceneManagement;
 public class Portal : MonoBehaviour
 {
     public string sceneName;
-    public KeyCode interactKey = KeyCode.F;
+    public KeyCode interactKey = KeyCode.E;
+    public GameObject interactPrompt;
 
-    public bool isPlayerNear = false;
+    private bool isPlayerNear = false;
+
+    private void Start()
+    {
+        if (interactPrompt != null) interactPrompt.SetActive(false);
+    }
 
     private void Update()
     {
-        if(isPlayerNear && Input.GetKeyDown(interactKey))
+        if (isPlayerNear && Input.GetKeyDown(interactKey))
         {
             SceneManager.LoadScene(sceneName);
         }
@@ -18,17 +24,15 @@ public class Portal : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerNear = true;
-        }
+        if (!other.CompareTag("Player")) return;
+        isPlayerNear = true;
+        if (interactPrompt != null) interactPrompt.SetActive(true);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerNear = false;
-        }
+        if (!other.CompareTag("Player")) return;
+        isPlayerNear = false;
+        if (interactPrompt != null) interactPrompt.SetActive(false);
     }
 }

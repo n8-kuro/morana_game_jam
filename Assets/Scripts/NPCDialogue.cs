@@ -22,6 +22,9 @@ public class NPCDialogue : MonoBehaviour
     private bool isTalking = false;
     private int currentIndex = 0;
 
+    public TMP_Text questGoalText;
+    public string nextGoal = "Цель: войдите в портал у древнего алтаря";
+
     private void Start()
     {
         if(interactPromt  != null) interactPromt.SetActive(false);
@@ -73,6 +76,8 @@ public class NPCDialogue : MonoBehaviour
         isTalking = false;
         if(dialoguePanel != null) dialoguePanel.SetActive(false);
         if (isPlayerNear && interactPromt != null) interactPromt.SetActive(true);
+        if (questGoalText != null) questGoalText.text = nextGoal;
+
 
         SetPlayerControl(true);
     }
