@@ -4,13 +4,13 @@ using UnityEngine.UI;
 
 public class HackMinigame : MonoBehaviour
 {
-    [Header("Ссылки UI арены")]
+    [Header("UI links")]
     public GameObject hackPanel;
     public RectTransform arena;
     public RectTransform playerShip;
     public RectTransform coreTarget;
 
-    [Header("Настройки баланса")]
+    [Header("balance config")]
     public float playerSpeed = 380f;
     public float bulletSpeed = 700f;
     public float fireCooldown = 0.14f;
@@ -18,8 +18,13 @@ public class HackMinigame : MonoBehaviour
     public float enemyFireInterval = 1.5f;
     public float enemyBulletSpeed = 160f;
 
-    [Header("Связь с основной игрой")]
+    [Header("link with game")]
     public PlayerMovement playerMovement;
+
+    [Header("minigame audio")]
+    public AudioSource sfxSource;
+    public AudioClip shootClip;
+    public AudioClip winHackClip;
 
     private TotemItem activeTotem;
     private int currentCoreHp;
@@ -101,6 +106,7 @@ public class HackMinigame : MonoBehaviour
         fireTimer -= Time.deltaTime;
         if ((Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space)) && fireTimer <= 0f)
         {
+            if (sfxSource != null && shootClip != null) sfxSource.PlayOneShot(shootClip, 0.4f);
             fireTimer = fireCooldown;
             RectTransform bullet = CreateDot("PlayerBullet", new Vector2(10f, 18f), Color.white);
             bullet.anchoredPosition = playerShip.anchoredPosition;
@@ -115,7 +121,7 @@ public class HackMinigame : MonoBehaviour
         if (enemyFireTimer > 0f) return;
 
         enemyFireTimer = enemyFireInterval;
-        int count = 6; // 6 пуль веером — легко увернуться
+        int count = 6;
         float offsetAngle = Time.time * 45f;
         for (int i = 0; i < count; i++)
         {
@@ -152,7 +158,6 @@ public class HackMinigame : MonoBehaviour
                 playerBullets.RemoveAt(i);
                 currentCoreHp--;
 
-                // Визуальная реакция ядра на урон вместо полоски HP
                 float ratio = Mathf.Clamp01((float)currentCoreHp / coreMaxHp);
                 coreTarget.localScale = Vector3.one * Mathf.Lerp(0.55f, 1f, ratio);
                 if (coreImage != null)
@@ -198,6 +203,7 @@ public class HackMinigame : MonoBehaviour
 
         if (success && activeTotem != null)
         {
+            if (sfxSource != null && winHackClip != null) sfxSource.PlayOneShot(winHackClip, 0.8f);
             activeTotem.CompletePurification();
         }
         activeTotem = null;
